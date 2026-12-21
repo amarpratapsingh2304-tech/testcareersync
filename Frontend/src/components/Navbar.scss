@@ -1,0 +1,123 @@
+$bg: #0f172a;
+$card: #1e293b;
+$border: #334155;
+$accent: #6366f1;
+$accent-2: #8b5cf6;
+$text: #f8fafc;
+$muted: #94a3b8;
+$danger: #ef4444;
+
+// Pages can use this to offset sticky/100vh layouts: top: var(--nav-h)
+:root { --nav-h: 64px; }
+
+.cs-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--nav-h);
+    background: rgba($bg, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid $border;
+
+    * { box-sizing: border-box; }
+
+    .cs-nav-inner {
+        height: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 5vw, 48px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .cs-logo {
+        font-size: 20px;
+        font-weight: 800;
+        color: #a5b4fc;
+        text-decoration: none;
+    }
+
+    .cs-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .nav-link {
+        padding: 8px 14px;
+        border-radius: 10px;
+        color: $muted;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.2s, background 0.2s;
+
+        &:hover { color: $text; background: rgba(148, 163, 184, 0.1); }
+        &.active { color: #fff; background: rgba($accent, 0.2); }
+    }
+
+    .nav-btn {
+        margin-left: 8px;
+        padding: 8px 18px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s, transform 0.2s;
+
+        &.signin {
+            border: none;
+            color: #fff;
+            background: linear-gradient(135deg, $accent, $accent-2);
+            &:hover { transform: translateY(-1px); }
+        }
+
+        &.logout {
+            color: $text;
+            background: transparent;
+            border: 1px solid $border;
+            &:hover { background: rgba($danger, 0.15); border-color: $danger; }
+        }
+    }
+
+    .cs-burger {
+        display: none;
+        background: none;
+        border: none;
+        color: $text;
+        cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid #818cf8;
+        outline-offset: 2px;
+    }
+}
+
+/* ---- mobile: links collapse into a dropdown ---- */
+@media (max-width: 760px) {
+    .cs-nav {
+        .cs-burger { display: block; }
+
+        .cs-links {
+            position: absolute;
+            top: var(--nav-h);
+            left: 0;
+            right: 0;
+            display: none;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 4px;
+            padding: 12px 16px 16px;
+            background: $bg;
+            border-bottom: 1px solid $border;
+
+            &.open { display: flex; }
+        }
+
+        .nav-link { padding: 12px 14px; }
+        .nav-btn { margin: 6px 0 0; padding: 12px 18px; }
+    }
+}
